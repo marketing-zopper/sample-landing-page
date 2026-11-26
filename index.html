@@ -207,7 +207,7 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-s
       <div class="eyebrow">Exclusive for the community</div>
       <h2>Health cover designed for <span class="grad">NIT Calicut alumni</span></h2>
       <p>Comprehensive health insurance for you and your family — cashless hospitalisation, wide network coverage and hassle-free claims.</p>
-      <a class="btn primary big" href="https://nitcaa-testing.vercel.app/nit-calicut-stup-plan">Explore NIT Calicut Alumni Health Insurance Plans powered by Zopper <span class="arr">→</span></a>
+      <a id="cta-link" class="btn primary big" href="https://nitcaa-testing.vercel.app/nit-calicut-stup-plan?utm_source=sample-landing-page&utm_medium=landing_page&utm_campaign=nit_calicut_alumni_health&utm_content=cta_button">Explore NIT Calicut Alumni Health Insurance Plans powered by Zopper <span class="arr">→</span></a>
     </div>
   </div>
 </section>
@@ -215,6 +215,17 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 <footer><div class="wrap">© 2026 FinSure · Sample landing page for demonstration. Data shown is illustrative.</div></footer>
 
 <script>
+// forward incoming UTMs to the CTA link (falls back to the defaults already in the href)
+(function(){
+  const cta=document.getElementById('cta-link');
+  if(!cta)return;
+  const KEYS=['utm_source','utm_medium','utm_campaign','utm_content','utm_term'];
+  const incoming=new URLSearchParams(location.search);
+  const url=new URL(cta.href);
+  KEYS.forEach(k=>{const v=(incoming.get(k)||'').trim().slice(0,255);if(v)url.searchParams.set(k,v)});
+  cta.href=url.toString();
+})();
+
 // reveal on scroll
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
 document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
